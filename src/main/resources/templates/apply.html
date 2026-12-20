@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Apply')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2>Apply to the IT Club</h2>
+  <form class="card" th:action="@{/apply}" th:object="${joinRequest}" method="post">
+    <label>Name <input th:field="*{applicantName}"><span class="err" th:errors="*{applicantName}"></span></label>
+    <label>Course <input type="number" th:field="*{course}"><span class="err" th:errors="*{course}"></span></label>
+    <label>Direction <select th:field="*{direction}">
+      <option value="Programming">Programming</option>
+      <option value="WebDeveloper">WebDeveloper</option>
+      <option value="Cybersecurity">Cybersecurity</option></select></label>
+    <label>Skill <input th:field="*{skill}"></label>
+    <label>Language <input th:field="*{language}"></label>
+    <button>Send</button>
+  </form>
+</div>
+</body></html>

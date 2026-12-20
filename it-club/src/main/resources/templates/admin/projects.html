@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin projects')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2>Projects</h2>
+  <p><a class="btn" th:href="@{/admin/projects/new}">+ Add project</a></p>
+  <div class="table-wrap"><table>
+    <tr><th>Name</th><th>Deadline</th><th>Description</th><th>Tasks</th><th></th></tr>
+    <tr th:each="p : ${projects}">
+      <td th:text="${p.name}"></td>
+      <td th:text="${p.deadline}"></td>
+      <td th:text="${p.plan.description}"></td>
+      <td th:text="${p.plan.numberOfTasks}"></td>
+      <td>
+        <a class="btn btn-ghost" th:href="@{/admin/projects/{id}/edit(id=${p.id})}">Edit</a>
+        <form class="inline" th:action="@{/admin/projects/{id}/delete(id=${p.id})}" method="post"
+              onsubmit="return confirm('Delete this project?')">
+          <button class="btn-danger">Delete</button></form>
+      </td>
+    </tr>
+  </table></div>
+</div>
+</body></html>

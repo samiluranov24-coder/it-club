@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Project')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2 th:text="${project.name}"></h2>
+  <p th:text="${project.plan.description}"></p>
+  <p>Deadline: <b th:text="${project.deadline}"></b>
+     <span class="badge badge-rejected" th:if="${project.expired}">expired</span></p>
+  <h3>Participants</h3>
+  <ul><li th:each="m : ${project.participants}" th:text="${m.name + ': ' + m.learnSkill()}"></li></ul>
+  <h3>Join this project</h3>
+  <form class="card" th:action="@{/projects/{id}/join(id=${project.id})}" method="post">
+    <label>Your member code (e.g. P004) <input name="code" required></label>
+    <button>Join</button>
+  </form>
+</div>
+</body></html>

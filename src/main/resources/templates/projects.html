@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Projects')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2>Projects</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Name</th><th>Deadline</th><th>Tasks</th><th></th></tr>
+    <tr th:each="p : ${projects}">
+      <td th:text="${p.name}"></td>
+      <td><span th:text="${p.deadline}"></span> <span class="badge badge-rejected" th:if="${p.expired}">expired</span></td>
+      <td th:text="${p.plan.numberOfTasks}"></td>
+      <td><a class="btn btn-ghost" th:href="@{/projects/{id}(id=${p.id})}">Details</a></td>
+    </tr>
+  </table></div>
+</div>
+</body></html>

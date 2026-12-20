@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Members')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2>Members</h2>
+  <div class="stats">
+    <div class="stat"><small>Count</small><b th:text="${stats.count()}"></b></div>
+    <div class="stat"><small>Sum</small><b th:text="${stats.sum()}"></b></div>
+    <div class="stat"><small>Avg</small><b th:text="${stats.avg()}"></b></div>
+    <div class="stat"><small>Min</small><b th:text="${stats.min()}"></b></div>
+    <div class="stat"><small>Max</small><b th:text="${stats.max()}"></b></div>
+  </div>
+  <form method="get" class="filter">
+    <input name="department" placeholder="Department" th:value="${param.department}">
+    <button>Filter</button>
+    <a class="btn btn-ghost" href="?sort=name">name</a>
+    <a class="btn btn-ghost" href="?sort=course">course</a>
+    <a class="btn btn-ghost" href="?sort=dept">dept</a>
+  </form>
+  <p><a class="btn" th:href="@{/admin/members/new}">+ Add member</a></p>
+  <div class="table-wrap"><table>
+    <tr><th>Code</th><th>Name</th><th>Direction</th><th>Course</th><th>Fee</th><th>Group</th><th>Skill</th><th></th></tr>
+    <tr th:each="m : ${members}">
+      <td th:text="${m.code}"></td>
+      <td th:text="${m.name}"></td>
+      <td th:text="${m.direction}"></td>
+      <td th:text="${m.course}"></td>
+      <td th:text="${m.membershipFee}"></td>
+      <td th:text="${m.group != null} ? ${m.group.name} : '-'"></td>
+      <td th:text="${m.learnSkill()}"></td>
+      <td>
+        <a class="btn btn-ghost" th:href="@{/admin/members/{id}/edit(id=${m.id})}">Edit</a>
+        <form class="inline" th:action="@{/admin/members/{id}/delete(id=${m.id})}" method="post"
+              onsubmit="return confirm('Delete this member?')">
+          <button class="btn-danger">Delete</button></form>
+      </td>
+    </tr>
+  </table></div>
+</div>
+</body></html>

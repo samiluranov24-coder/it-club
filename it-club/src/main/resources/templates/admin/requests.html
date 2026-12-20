@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Requests')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2>Join requests</h2>
+  <form class="filter" th:action="@{/admin/requests/process}" method="post">
+    Process next <input type="number" name="count" value="1" min="1" style="width:80px">
+    by priority <button>Process</button>
+  </form>
+  <div class="table-wrap"><table>
+    <tr><th>ID</th><th>Name</th><th>Course</th><th>Direction</th><th>Priority</th><th>Status</th><th></th></tr>
+    <tr th:each="r : ${requests}">
+      <td th:text="${r.id}"></td>
+      <td th:text="${r.applicantName}"></td>
+      <td th:text="${r.course}"></td>
+      <td th:text="${r.direction}"></td>
+      <td th:text="${r.priority}"></td>
+      <td><span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(r.status.name())}" th:text="${r.status}"></span></td>
+      <td>
+        <th:block th:if="${r.status.name() == 'PENDING'}">
+          <form class="inline" th:action="@{/admin/requests/{id}/accept(id=${r.id})}" method="post"><button class="btn-ok">Accept</button></form>
+          <form class="inline" th:action="@{/admin/requests/{id}/reject(id=${r.id})}" method="post"><button class="btn-danger">Reject</button></form>
+        </th:block>
+      </td>
+    </tr>
+  </table></div>
+</div>
+</body></html>

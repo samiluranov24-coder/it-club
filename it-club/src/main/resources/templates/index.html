@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('IT Club')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <div class="hero">
+    <h1>Build. Code. <span>Secure.</span></h1>
+    <p>Join the IT Club: work on real projects in Programming, Web Development and Cybersecurity.</p>
+    <a class="btn" th:href="@{/projects}">Browse projects</a>
+    <a class="btn btn-ghost" th:href="@{/apply}">Become a member</a>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>💻 Programming</h3><p>Java, Python, backend and AI.</p></div>
+    <div class="card"><h3>🌐 Web Development</h3><p>HTML, CSS, JavaScript, Figma.</p></div>
+    <div class="card"><h3>🔐 Cybersecurity</h3><p>Networks, Linux, Wireshark, Nmap.</p></div>
+  </div>
+</div>
+</body></html>

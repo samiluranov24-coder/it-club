@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Project')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h2 th:text="${title}"></h2>
+  <form class="card" th:action="@{${action}}" th:object="${form}" method="post">
+    <p class="err" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+    <label>Name <input th:field="*{name}"><span class="err" th:errors="*{name}"></span></label>
+    <label>Deadline <input type="date" th:field="*{deadline}"><span class="err" th:errors="*{deadline}"></span></label>
+    <label>Description <input th:field="*{description}"></label>
+    <label>Number of tasks <input type="number" th:field="*{numberOfTasks}"><span class="err" th:errors="*{numberOfTasks}"></span></label>
+    <button>Save</button>
+    <a class="btn btn-ghost" th:href="@{/admin/projects}">Cancel</a>
+  </form>
+</div>
+</body></html>

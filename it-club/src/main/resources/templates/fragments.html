@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}">IT Club</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav">
+  <a class="brand" th:href="@{/}">&lt;IT<span>/</span>Club&gt;</a>
+  <a th:href="@{/projects}">Projects</a>
+  <a th:href="@{/apply}">Apply</a>
+  <div class="sep"></div>
+  <span class="tag">admin</span>
+  <a th:href="@{/admin/members}">Members</a>
+  <a th:href="@{/admin/projects}">Projects</a>
+  <a th:href="@{/admin/requests}">Requests</a>
+</nav>
+<div th:fragment="messages">
+  <p class="ok" th:if="${message}" th:text="${message}"></p>
+  <p class="err" th:if="${error}" th:text="${error}"></p>
+</div>
+</body></html>
