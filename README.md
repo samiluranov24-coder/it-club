@@ -60,4 +60,4 @@ Open http://localhost:8080 (H2 console: http://localhost:8080/h2-console, JDBC U
 `schema.sql` (tables) and `data.sql` (seed data) are loaded automatically at startup.
 
 ## Repository
-GitHub: <paste your link here>  GitHub: https://github.com/samiluranov24-coder/it-club
+GitHub: <paste your link here>  https://github.com/samiluranov24-coder/it-club
