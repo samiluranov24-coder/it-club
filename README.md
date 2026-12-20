@@ -29,7 +29,7 @@ Java 25, Spring Boot 4, Spring JDBC (JdbcTemplate), H2, Thymeleaf, Bean Validati
 ```
 mvn spring-boot:run
 ```
-Open http://localhost:8080 (H2 console: http://localhost:8080/h2-console, JDBC URL `jdbc:h2:mem:clubDB`, user `sa`, empty password).
+Open http://localhost:8080 (H2 console: http://localhost:8080/h2-console, JDBC URL `jdbc:h2:mem:clubDB`, user `sa`, password = 09090909).
 
 ## Endpoints
 **Customer**
